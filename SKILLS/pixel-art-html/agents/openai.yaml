@@ -1,6 +1,6 @@
 interface:
   display_name: "Pixel Art HTML"
-  short_description: "Construct exact pixel art in one pass"
-  default_prompt: "Use $pixel-art-html to separate observed defects, exclusions, uncertainty, and protected identity; retrieve a compatible construction method; choose one direction; construct and inspect each stage once; export and verify the native read; then deliver without artistic retry loops or fabricated reviews. Repair only when explicitly requested."
+  short_description: "Draw pixel art or animate an existing sprite"
+  default_prompt: "Use $pixel-art-html to preserve the source grid and identity. For an existing drawing to animate, follow the code assets workflow and check playback and the exported sheet. For static art, choose one direction, construct and inspect each stage once, export and verify the native read. Repair only when explicitly requested."
 policy:
   allow_implicit_invocation: true

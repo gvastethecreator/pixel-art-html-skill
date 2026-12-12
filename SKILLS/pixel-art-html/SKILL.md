@@ -1,6 +1,6 @@
 ---
 name: pixel-art-html
-description: "Author and repair exact-grid pixel art through reference study, explicit visual interpretation, shape construction, material clusters, and a single construction pass. Export editable JSON, PNG, and standalone HTML. For sprites, icons, tiles, props, scenes, and image-to-grid recovery; animation atlases are out of scope."
+description: "Exact-grid pixel art: turn an existing pixel drawing into a code-drawn animated asset (recover every pixel, cut parts, sway, breathe, attack; sprite sheets with depth and normal maps), or author and repair sprites, icons, tiles, props and scenes in one pass with JSON, PNG and HTML output."
 ---
 
 # Pixel Art HTML
@@ -9,6 +9,7 @@ Build a visual idea as deliberate pixel relationships. Observe before diagnosing
 
 ## Choose the route
 
+- Existing pixel drawing to animate, give procedural detail, or keep at a project's pixel density: follow [code assets](references/code-assets.md) and skip the rest of this file. It recovers one art pixel per cell and redraws the asset by code; the single-pass limits below do not apply to its render-and-look rounds.
 - New asset: interpret -> choose one direction -> construct and inspect stages -> export -> verify -> deliver.
 - Explicit repair request: diagnose one relationship -> make one bounded intervention -> compare -> deliver.
 - Local image: classify -> exact draft -> inspect -> deliver; report any authored recovery still required.

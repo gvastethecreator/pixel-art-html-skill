@@ -17,7 +17,9 @@
 
 Create exact-grid pixel art up to 512×512, including rectangular masters, with editable JSON, PNG, and standalone HTML proofs. The skill uses local deterministic tools; the compiler does not call a model API.
 
-The default workflow is one pass: choose one direction, construct and inspect each stage once, then export and deliver with the observed limits. Alternatives require an explicit request. A requested artistic repair is one bounded intervention. A failed stage remains incomplete.
+For static art, choose one direction, construct and inspect each stage once, then export and deliver with the observed limits. Alternatives require an explicit request. A requested artistic repair is one bounded intervention. A failed stage remains incomplete.
+
+To animate an existing pixel drawing, use the [code assets workflow](SKILLS/pixel-art-html/references/code-assets.md). It uses Node.js 18+ and Python with NumPy, SciPy and Pillow to recover the grid, animate parts and export sprite sheets with optional normal and depth maps.
 
 [Project site](https://gvastethecreator.github.io/pixel-art-html-skill/) · [Skill workflow](SKILLS/pixel-art-html/SKILL.md) · [Contributing](CONTRIBUTING.md)
 
@@ -68,7 +70,8 @@ Structural checks prove file and pixel consistency. They do not establish artist
 
 | Need | Guide |
 |---|---|
-| Convert a reference image | [Source brief](SKILLS/pixel-art-html/references/image-source-brief.md) and [small-grid recovery](SKILLS/pixel-art-html/references/source-recovery.md) |
+| Animate an existing pixel drawing by code, keeping every pixel | [Code assets](SKILLS/pixel-art-html/references/code-assets.md): recover the grid 1:1, cut parts, render GIF and sprite sheets |
+| Convert a reference image to a small grid | [Source brief](SKILLS/pixel-art-html/references/image-source-brief.md) and [small-grid recovery](SKILLS/pixel-art-html/references/source-recovery.md) |
 | Repair a requested relationship | [Construction workflow](SKILLS/pixel-art-html/references/construction-workflow.md) and [artistic construction](SKILLS/pixel-art-html/references/artistic-construction.md) |
 | Compare explicitly requested alternatives | [Direction study](SKILLS/pixel-art-html/references/visual-review.md#direction-study); `study` requires three different same-grid drafts |
 | Compose native masters into a scene | [Scene composition](SKILLS/pixel-art-html/references/scene-composition.md) |
