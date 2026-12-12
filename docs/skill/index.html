@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>Pixel Art HTML — Mushroom Post</title>
+  <meta name="description" content="Explore a tiny hillside post office and take home its exact pixel grid. A playable introduction to the Pixel Art HTML skill.">
+  <link rel="icon" href="post.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="post.css">
+  <script src="world.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap head">
+      <a class="mark" href="#scene"><img src="post.svg" width="35" height="30" alt="">pixel-art-html</a>
+      <nav aria-label="Explore">
+        <a href="#brief">The brief<span aria-hidden="true"> ↓</span></a>
+        <a href="https://github.com/gvastethecreator/pixel-art-html-skill">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="scene" id="scene" aria-labelledby="page-title">
+      <div class="window">
+        <canvas id="view" width="384" height="184" role="img" aria-label="A rabbit courier waits beside a red mushroom post office on a fern-covered ledge high above a valley at sunset."></canvas>
+      </div>
+      <div class="wrap hero">
+        <div class="intro">
+          <h1 id="page-title"><span>Pixel Art HTML</span>
+            <svg viewBox="0 0 55 22" id="title-art" shape-rendering="crispEdges" aria-hidden="true">
+              <defs>
+                <path id="letters" fill-rule="evenodd" d="M0 0h6v1h1v4H6v1H2v3H0zM2 2v2h3V2z
+                  M8 0h2v2H8zM8 3h2v6H8z
+                  M11 3h2v1h2V3h2v2h-1v2h1v2h-2V7h-2v2h-2V7h1V5h-1z
+                  M19 3h4v1h1v3h-4v1h4v1h-5V8h-1V4h1zM20 5v1h2V5z
+                  M25 0h2v7h1v2h-2V8h-1z
+                  M32 2h1V1h1V0h4v1h1v1h1v7h-2V7h-4v2h-2zM34 3v2h4V3h-1V2h-2v1z
+                  M41 3h2v1h1V3h3v2h-3v1h-1v3h-2z
+                  M49 1h2v2h2v2h-2v2h2v2h-3V8h-1V5h-1V3h1z"/>
+                <path id="html" d="M0 11h2v3h4v-3h2v9H6v-4H2v4H0zM9 11h8v2h-3v7h-2v-7H9z
+                  M18 11h3v1h1v2h1v-2h1v-1h3v9h-2v-6h-1v2h-1v1h-1v-1h-1v-2h-1v6h-2z
+                  M29 11h2v7h5v2h-7z"/>
+                <g id="all"><use href="#letters"/><use href="#html"/></g>
+              </defs>
+              <use href="#all" fill="#221420" x="1" y="2" stroke="#221420" stroke-width="1"/>
+              <use href="#all" fill="#301725" stroke="#301725" stroke-width="1.4"/>
+              <use href="#letters" y=".8" fill="#ca876b"/><use href="#letters" fill="#fff4d9"/>
+              <use href="#html" y=".8" fill="#b44336"/><use href="#html" fill="#ffbb54"/>
+              <path fill="#fff5cd" d="M42 11h1v2h1v1h2v1h-2v1h-1v2h-1v-2h-1v-1h-2v-1h2v-1h1z"/>
+              <path fill="#ffa84f" d="M48 17h1v1h1v1h-1v1h-1v-1h-1v-1h1z"/>
+            </svg>
+          </h1>
+          <p>Turn a scene brief into pixel art you can edit, one square at a time.</p>
+          <div class="play">
+            <button id="deliver" class="key">
+              <svg aria-hidden="true" viewBox="0 0 18 14"><path fill="currentColor" fill-rule="evenodd" d="M0 1h18v13H0zM2 5v7h14V5h-2v2h-2v2H6V7H4V5zm2-2v2h2v2h6V5h2V3z"/></svg>
+              <span>Send a letter</span>
+            </button>
+            <button id="time" class="key dark">
+              <svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M6 1h4v2H8v6h2v2h4V9h1v3h-2v2h-2v1H5v-1H3v-2H1V5h2V3h3zM12 2h1v2h2v1h-2v2h-1V5h-2V4h2z"/></svg>
+              <span>Night</span>
+            </button>
+          </div>
+          <div id="receipt" class="receipt" role="status"></div>
+        </div>
+      </div>
+      <button class="motion" aria-label="Pause animation" title="Pause animation">
+        <svg viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M2 1h4v12H2zm7 0h4v12H9z"/></svg>
+      </button>
+    </section>
+    <section class="bench" aria-label="Scene proof tools">
+      <div class="wrap bar">
+        <div class="caption"><strong>Mushroom Post</strong><span>384 × 184 px</span></div>
+        <div class="swatches" aria-hidden="true"></div>
+        <div class="views" role="group" aria-label="Proof view">
+          <button data-view="color" aria-pressed="true">Color</button>
+          <button data-view="values" aria-pressed="false">Values</button>
+          <button data-view="ink" aria-pressed="false">Silhouette</button>
+        </div>
+        <button class="save" id="png">Save PNG <span aria-hidden="true">↓</span></button>
+      </div>
+    </section>
+    <section id="brief" class="wrap brief">
+      <div>
+        <h2>Write the scene.</h2>
+        <p>Give your agent a subject, a camera angle and a palette limit. Say what should still read when you zoom out.</p>
+        <div class="paper">
+          <img src="post.svg" alt="" width="48" height="40">
+          <div class="label">To &nbsp; / &nbsp; pixel-art-html</div>
+          <p id="prompt">Draw a 384 × 184 side view of a mushroom post office at sunset. Keep the rabbit’s ears clear of the mailbox. Use at most 24 colors. Deliver the editable JSON, a native PNG and a standalone HTML proof.</p>
+          <button id="copy">Copy brief</button>
+        </div>
+      </div>
+      <div class="output">
+        <h2>Check the grid.</h2>
+        <p>Switch to <a href="#scene" data-jump="ink">Silhouette</a> to check the ears. Try <a href="#scene" data-jump="values">Values</a> to see how the lit windows stand out without color.</p>
+        <div class="specimen">
+          <canvas id="crop" width="32" height="32" role="img" aria-label="Enlarged detail of the rabbit courier on the pixel grid."></canvas>
+          <div><strong>The courier</strong><small>32 × 32 detail</small></div>
+        </div>
+        <p>Take the full scene home. The JSON captures the current frame and palette in the skill’s editable grid format.</p>
+        <button id="json" class="save">Save scene JSON <span aria-hidden="true">↓</span></button>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Original interactive study</span>
+    <a href="https://github.com/gvastethecreator/pixel-art-html-skill#install">Install Pixel Art HTML ↗</a>
+  </footer>
+</body>
+</html>
