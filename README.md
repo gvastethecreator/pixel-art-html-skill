@@ -112,7 +112,7 @@ pnpm run check:full
 
 `check:full` validates the skill package and real method catalog, then runs the complete Python suite. It fails if Pillow is missing or a test is skipped. `check:core` selects the dependency-free tests and reports the excluded Pillow cases. Use one sufficient gate; the full gate includes the core coverage. Counts come from the runner, so documentation does not need a separate test tally.
 
-[VS Code tasks](.vscode/tasks.json) expose the same commands without installing dependencies. CI verifies the complete gate on Windows and Ubuntu. The [contribution guide](CONTRIBUTING.md) explains when to run the optional reconstruction benchmark and how to inspect the [source-backed code map](docs/codemap/codemap.md).
+[VS Code tasks](.vscode/tasks.json) expose the same commands without installing dependencies. CI verifies the complete gate on Windows and Ubuntu. The [contribution guide](CONTRIBUTING.md) explains when to run the optional reconstruction benchmark.
 
 ## Attribution and license
 

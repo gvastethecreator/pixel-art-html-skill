@@ -29,9 +29,3 @@ Pillow must already be installed. Benchmark measurements establish reconstructio
 - Keep private reference corpora, full articles, sampled boards, generated drafts, and experiment logs outside the public tree.
 
 Shipped examples and evaluation fixtures are reproducible historical evidence. Preserve their pixels and verdicts. Changes to artistic guidance need source evidence or an observed workflow result; passing tests cannot establish better art.
-
-## Navigate the source
-
-The generated [code map](docs/codemap/codemap.md) links modules, direct calls, and related tests. Its [interactive view](docs/codemap/codemap.html) exposes the same source evidence and unresolved references. Static reachability does not prove runtime behavior or test coverage. The analyzer leaves some member calls unresolved and can label sibling Python imports as external modules. Use the source for those relationships.
-
-When module boundaries or dependencies change, refresh `codemap.json`, `codemap.md`, `codemap.html`, and `codemap.lock` together with the `maintain-code-map` tool. Keep review/staging files ignored. The map is contributor documentation; it is not part of the installable skill or the product test gate.
