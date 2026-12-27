@@ -1,3 +1,4 @@
+const local = (en, es) => document.documentElement.lang === "es" ? es : en;
 // Mushroom Post. Coordinates, animation and exports share one indexed grid.
 (() => {
   'use strict';
@@ -413,15 +414,15 @@
   }
   function arrived() {
     sent=true;
-    $('#receipt').textContent='Delivered! The flag is up.';
-    $('#deliver span').textContent='Send another';
+    $('#receipt').textContent=local("Delivered! The flag is up.", "¡Llegó! La bandera está levantada.");
+    $('#deliver span').textContent=local("Send another", "Mandá otra");
   }
   function finish() {
     journey=-1;
     $('#deliver').disabled=false;
   }
   function updateMotion() {
-    const label=paused?'Resume animation':'Pause animation';
+    const label=paused?local("Resume animation", "Reanudar animación"):local("Pause animation", "Pausar animación");
     $('.motion').setAttribute('aria-label',label);
     $('.motion').title=label;
     $('.motion path').setAttribute('d',paused?'M2 0v14l11-7z':'M2 1h4v12H2zm7 0h4v12H9z');
@@ -442,18 +443,21 @@
     if(paused) arrived();
     else {
       journey=0;
-      $('#receipt').textContent='On the way…';
+      $('#receipt').textContent=local("On the way\u2026", "En camino…");
       $('#deliver').disabled=true;
     }
     draw();
   };
   $('#time').onclick=()=>{
     night=!night;
-    $('#time span').textContent=night?'Sunset':'Night';
-    $('#time path').setAttribute('d',night?'M7 0h2v3H7zM7 13h2v3H7zM0 7h3v2H0zM13 7h3v2h-3zM5 4h6v1h1v6h-1v1H5v-1H4V5h1zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2z':'M6 1h4v2H8v6h2v2h4V9h1v3h-2v2h-2v1H5v-1H3v-2H1V5h2V3h3zM12 2h1v2h2v1h-2v2h-1V5h-2V4h2z');
-    canvas.setAttribute('aria-label','A rabbit, a mailbox and a mushroom post office above a valley '+(night?'by moonlight.':'at sunset.'));
+    describeScene();
     setView('color');
   };
+  function describeScene() {
+    $('#time span').textContent=night?local("Sunset", "Atardecer"):local("Night", "Noche");
+    $('#time path').setAttribute('d',night?'M7 0h2v3H7zM7 13h2v3H7zM0 7h3v2H0zM13 7h3v2h-3zM5 4h6v1h1v6h-1v1H5v-1H4V5h1zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2z':'M6 1h4v2H8v6h2v2h4V9h1v3h-2v2h-2v1H5v-1H3v-2H1V5h2V3h3zM12 2h1v2h2v1h-2v2h-1V5h-2V4h2z');
+    canvas.setAttribute('aria-label',local("A rabbit, a mailbox and a mushroom post office above a valley ", "Un conejo, un buzón y una oficina de correos en un hongo sobre el valle ")+(night?local("by moonlight.", "a la luz de la luna."):local("at sunset.", "al atardecer.")));
+  }
   const views=[...document.querySelectorAll('[data-view]')];
   function setView(next) {
     mode=next;
@@ -480,17 +484,25 @@
   $('#copy').onclick=async()=>{
     try {
       await navigator.clipboard.writeText($('#prompt').textContent);
-      $('#copy').textContent='Copied!';
+      $('#copy').textContent=local("Copied!", "¡Copiado!");
     } catch {
       const range=document.createRange();range.selectNodeContents($('#prompt'));
       getSelection().removeAllRanges();getSelection().addRange(range);
-      $('#copy').textContent='Text selected';
+      $('#copy').textContent=local("Text selected", "Texto seleccionado");
     }
-    setTimeout(()=>$('#copy').textContent='Copy brief',2200);
+    setTimeout(()=>$('#copy').textContent=local("Copy brief", "Copiar pedido"),2200);
   };
   let timer;
   $('.motion').onclick=()=>{paused=!paused;updateMotion()};
   reduce.addEventListener('change',e=>{paused=e.matches;updateMotion()});
   document.addEventListener('visibilitychange',updateMotion);
+  document.addEventListener('site-language', () => {
+    describeScene();
+    if (sent) arrived();
+    else if (journey >= 0) $('#receipt').textContent = local('On the way…', 'En camino…');
+    const label = paused ? local('Resume animation', 'Reanudar animación') : local('Pause animation', 'Pausar animación');
+    $('.motion').setAttribute('aria-label', label);
+    $('.motion').title = label;
+  });
   build();updateMotion();
 })();

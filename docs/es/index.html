@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pixel Art HTML · Mesa de pruebas</title>
+<script>
+(() => {
+  const root = "/pixel-art-html-skill/";
+  const key = "language:" + "/pixel-art-html-skill/";
+  let saved;
+  try { saved = localStorage.getItem(key); } catch {}
+  const preferred = saved || (navigator.languages || [navigator.language])
+    .map(tag => tag.split("-")[0].toLowerCase())
+    .find(lang => lang === "en" || lang === "es");
+  const robot = navigator.webdriver || /bot|crawler|spider|slurp|bingpreview|facebookexternalhit|lighthouse|google|yandex/i.test(navigator.userAgent);
+  if (!robot && new URLSearchParams(location.search).get("lang") !== "en" && location.pathname === root && preferred === "es") {
+    location.replace("/pixel-art-html-skill/es/" + location.search + location.hash);
+  }
+  document.addEventListener("click", event => {
+    const link = event.target.closest("a[data-language]");
+    if (!link) return;
+    const target = new URL(link.href);
+    target.search = location.search;
+    target.hash = location.hash;
+    target.searchParams.delete("lang");
+    try { localStorage.setItem(key, link.dataset.language); }
+    catch { target.searchParams.set("lang", link.dataset.language); }
+    link.href = target.href;
+  });
+})();
+</script>
+<meta name="description" content="Creá y revisá pixel art en una grilla exacta. Compará cada celda sin conexión con Pixel Art HTML.">
+<link rel="canonical" href="https://gvastethecreator.github.io/pixel-art-html-skill/es/">
+<link rel="alternate" hreflang="en" href="https://gvastethecreator.github.io/pixel-art-html-skill/">
+<link rel="alternate" hreflang="es" href="https://gvastethecreator.github.io/pixel-art-html-skill/es/">
+<link rel="alternate" hreflang="x-default" href="https://gvastethecreator.github.io/pixel-art-html-skill/">
+<meta property="og:title" content="Pixel Art HTML · Mesa de pruebas">
+<meta property="og:description" content="Creá y revisá pixel art en una grilla exacta. Compará cada celda sin conexión con Pixel Art HTML.">
+<meta property="og:image" content="https://gvastethecreator.github.io/pixel-art-html-skill/es/og.jpg">
+<meta property="og:image:alt" content="Una poción roja dibujada en una grilla de 32 por 32 píxeles.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:url" content="https://gvastethecreator.github.io/pixel-art-html-skill/es/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pixel Art HTML · Mesa de pruebas">
+<meta name="twitter:description" content="Creá y revisá pixel art en una grilla exacta. Compará cada celda sin conexión con Pixel Art HTML.">
+<meta name="twitter:image" content="https://gvastethecreator.github.io/pixel-art-html-skill/es/og.jpg">
+<meta name="twitter:image:alt" content="Una poción roja dibujada en una grilla de 32 por 32 píxeles.">
+    <link rel="stylesheet" href="../styles.css" />
+  <style>
+.languages { display:flex; align-items:center; flex:none; font:12px/1 Arial,sans-serif; letter-spacing:normal; }
+.languages a { display:grid; place-items:center; min-width:32px; min-height:44px; font:inherit; color:inherit; opacity:.7; text-decoration:none; }
+.languages a:is([aria-current],:hover,:focus-visible) { opacity:1; text-decoration:underline; text-underline-offset:4px; }
+.site-header{gap:10px} html:lang(es) h1{line-height:.98;font-size:min(7.8vw,112px)} @media(max-width:700px){html:lang(es) h1{font-size:13vw} .site-header .mark{font-size:12px;gap:6px}}
+</style>
+<link rel="icon" href="data:,">
+</head>
+  <body>
+    <header class="site-header">
+      <a class="mark" href="#top" aria-label="Pixel Art HTML, volver arriba"><span>PX</span><strong>Pixel Art HTML</strong></a>
+      <nav aria-label="Navegación principal">
+        <a href="#artifacts">Ejemplos</a>
+        <a href="https://github.com/gvastethecreator/pixel-art-html-skill">GitHub</a>
+      </nav>
+    <div class="languages" role="navigation" aria-label="Idioma">
+  <a href="/pixel-art-html-skill/" data-language="en" lang="en" hreflang="en">EN</a> /
+  <a href="/pixel-art-html-skill/es/" data-language="es" lang="es" hreflang="es" aria-current="page">ES</a>
+</div>
+</header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Grilla exacta · Verificación sin conexión</p>
+          <h1 id="hero-title">Armá la grilla.<br /><em>Revisá cada celda.</em></h1>
+          <p class="lede">Una skill de Codex para dibujar, reparar, comparar y validar pixel art. Vos evaluás el resultado sin depender de un puntaje.</p>
+          <div class="actions">
+            <a class="button primary" href="https://skills.sh/gvastethecreator/pixel-art-html-skill/pixel-art-html">Instalá la skill</a>
+            <a class="button" href="https://github.com/gvastethecreator/pixel-art-html-skill">Leé el código</a>
+          </div>
+        </div>
+        <figure class="hero-art">
+          <img src="../assets/examples/cursed-potion.png" alt="Poción roja maldita en una grilla de píxeles transparente" width="256" height="256" decoding="async" />
+          <figcaption><span>EJEMPLO / RESCATE MALDITO</span><span>32 × 32</span></figcaption>
+        </figure>
+      </section>
+
+      <section class="proof-strip" aria-label="Alcance de las pruebas">
+        <div><strong>8–128</strong><span>tamaños de grilla</span></div>
+        <div><strong>RGBA</strong><span>coincidencia por celda</span></div>
+        <div><strong>0</strong><span>pedidos de red en ejecución</span></div>
+        <div><strong>3</strong><span>propuestas a ciegas</span></div>
+      </section>
+
+      <section class="artifacts" id="artifacts" aria-labelledby="artifacts-title">
+        <div class="artifact-copy">
+          <p class="eyebrow">Ejemplos incluidos</p>
+          <h2 id="artifacts-title">En una grilla chica cada decisión se nota.</h2>
+          <p>La recuperación automática conserva la imagen original. Con las mismas pocas celdas, el retoque a mano define mejor el frasco, el cuello, el reflejo y la zona roja.</p>
+          <p class="method-note">Recuperá → mirá a tamaño real → corregí celdas → revisá y aprobá.</p>
+          <a href="https://github.com/gvastethecreator/pixel-art-html-skill/tree/main/SKILLS/pixel-art-html/examples">Revisá todos los ejemplos ↗</a>
+        </div>
+        <div class="artifact-grid">
+          <figure><img src="../assets/examples/hook-key.png" alt="Llave dorada en forma de gancho hecha con píxeles" width="256" height="256" decoding="async" /><figcaption>Llave de gancho / grilla exacta</figcaption></figure>
+          <figure><img src="../assets/examples/automatic-16.png" alt="Recuperación automática de una poción de 16 por 16" width="160" height="160" decoding="async" /><figcaption>Automática / 16 × 16</figcaption></figure>
+          <figure><img src="../assets/examples/authored-16.png" alt="Retoque a mano de una poción de 16 por 16" width="160" height="160" decoding="async" /><figcaption>A mano / 16 × 16</figcaption></figure>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Licencia MIT · grillas exactas y pruebas claras.</p>
+      <p><a href="https://github.com/sponsors/gvastethecreator">GitHub Sponsors</a> · <a href="https://ko-fi.com/gvaste">Ko-fi</a></p>
+    </footer>
+  </body>
+</html>

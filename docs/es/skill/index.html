@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>Pixel Art HTML — Correo del hongo</title>
+<script>
+(() => {
+  const root = "/pixel-art-html-skill/skill/";
+  const key = "language:" + "/pixel-art-html-skill/";
+  let saved;
+  try { saved = localStorage.getItem(key); } catch {}
+  const preferred = saved || (navigator.languages || [navigator.language])
+    .map(tag => tag.split("-")[0].toLowerCase())
+    .find(lang => lang === "en" || lang === "es");
+  const robot = navigator.webdriver || /bot|crawler|spider|slurp|bingpreview|facebookexternalhit|lighthouse|google|yandex/i.test(navigator.userAgent);
+  if (!robot && new URLSearchParams(location.search).get("lang") !== "en" && location.pathname === root && preferred === "es") {
+    location.replace("/pixel-art-html-skill/es/skill/" + location.search + location.hash);
+  }
+  document.addEventListener("click", event => {
+    const link = event.target.closest("a[data-language]");
+    if (!link) return;
+    const target = new URL(link.href);
+    target.search = location.search;
+    target.hash = location.hash;
+    target.searchParams.delete("lang");
+    try { localStorage.setItem(key, link.dataset.language); }
+    catch { target.searchParams.set("lang", link.dataset.language); }
+    link.href = target.href;
+  });
+})();
+</script>
+<meta name="description" content="Explorá una oficina de correos en la ladera de una montaña y llevate su grilla de píxeles. Probá cómo funciona Pixel Art HTML.">
+<link rel="canonical" href="https://gvastethecreator.github.io/pixel-art-html-skill/es/skill/">
+<link rel="alternate" hreflang="en" href="https://gvastethecreator.github.io/pixel-art-html-skill/skill/">
+<link rel="alternate" hreflang="es" href="https://gvastethecreator.github.io/pixel-art-html-skill/es/skill/">
+<link rel="alternate" hreflang="x-default" href="https://gvastethecreator.github.io/pixel-art-html-skill/skill/">
+<meta property="og:title" content="Pixel Art HTML — Correo del hongo">
+<meta property="og:description" content="Explorá una oficina de correos en la ladera de una montaña y llevate su grilla de píxeles. Probá cómo funciona Pixel Art HTML.">
+<meta property="og:image" content="https://gvastethecreator.github.io/pixel-art-html-skill/es/skill/og.jpg">
+<meta property="og:image:alt" content="Un conejo frente a la oficina de correos en un hongo al atardecer.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:url" content="https://gvastethecreator.github.io/pixel-art-html-skill/es/skill/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pixel Art HTML — Correo del hongo">
+<meta name="twitter:description" content="Explorá una oficina de correos en la ladera de una montaña y llevate su grilla de píxeles. Probá cómo funciona Pixel Art HTML.">
+<meta name="twitter:image" content="https://gvastethecreator.github.io/pixel-art-html-skill/es/skill/og.jpg">
+<meta name="twitter:image:alt" content="Un conejo frente a la oficina de correos en un hongo al atardecer.">
+  <link rel="icon" href="/pixel-art-html-skill/skill/post.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/pixel-art-html-skill/skill/post.css">
+  <script src="/pixel-art-html-skill/skill/world.js" defer></script>
+<style>
+.languages { display:flex; align-items:center; flex:none; font:12px/1 Arial,sans-serif; letter-spacing:normal; }
+.languages a { display:grid; place-items:center; min-width:32px; min-height:44px; font:inherit; color:inherit; opacity:.7; text-decoration:none; }
+.languages a:is([aria-current],:hover,:focus-visible) { opacity:1; text-decoration:underline; text-underline-offset:4px; }
+.head{flex-wrap:wrap;gap:8px} @media(max-width:600px){.head nav{gap:10px}.head a{font-size:13px}}
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap head">
+      <a class="mark" href="#scene"><img src="/pixel-art-html-skill/skill/post.svg" width="35" height="30" alt="">pixel-art-html</a>
+      <nav aria-label="Explorá">
+        <a href="#brief">El pedido<span aria-hidden="true"> ↓</span></a>
+        <a href="https://github.com/gvastethecreator/pixel-art-html-skill">GitHub <span aria-hidden="true">↗</span></a>
+      </nav><div class="languages" role="navigation" aria-label="Idioma">
+  <a href="/pixel-art-html-skill/skill/" data-language="en" lang="en" hreflang="en">EN</a> /
+  <a href="/pixel-art-html-skill/es/skill/" data-language="es" lang="es" hreflang="es" aria-current="page">ES</a>
+</div>
+    </div>
+  </header>
+  <main>
+    <section class="scene" id="scene" aria-labelledby="page-title">
+      <div class="window">
+        <canvas id="view" width="384" height="184" role="img" aria-label="Un conejo espera junto al correo, un hongo rojo en una saliente con helechos sobre el valle al atardecer."></canvas>
+      </div>
+      <div class="wrap hero">
+        <div class="intro">
+          <h1 id="page-title"><span>Pixel Art HTML</span>
+            <svg viewBox="0 0 55 22" id="title-art" shape-rendering="crispEdges" aria-hidden="true">
+              <defs>
+                <path id="letters" fill-rule="evenodd" d="M0 0h6v1h1v4H6v1H2v3H0zM2 2v2h3V2z
+                  M8 0h2v2H8zM8 3h2v6H8z
+                  M11 3h2v1h2V3h2v2h-1v2h1v2h-2V7h-2v2h-2V7h1V5h-1z
+                  M19 3h4v1h1v3h-4v1h4v1h-5V8h-1V4h1zM20 5v1h2V5z
+                  M25 0h2v7h1v2h-2V8h-1z
+                  M32 2h1V1h1V0h4v1h1v1h1v7h-2V7h-4v2h-2zM34 3v2h4V3h-1V2h-2v1z
+                  M41 3h2v1h1V3h3v2h-3v1h-1v3h-2z
+                  M49 1h2v2h2v2h-2v2h2v2h-3V8h-1V5h-1V3h1z"/>
+                <path id="html" d="M0 11h2v3h4v-3h2v9H6v-4H2v4H0zM9 11h8v2h-3v7h-2v-7H9z
+                  M18 11h3v1h1v2h1v-2h1v-1h3v9h-2v-6h-1v2h-1v1h-1v-1h-1v-2h-1v6h-2z
+                  M29 11h2v7h5v2h-7z"/>
+                <g id="all"><use href="#letters"/><use href="#html"/></g>
+              </defs>
+              <use href="#all" fill="#221420" x="1" y="2" stroke="#221420" stroke-width="1"/>
+              <use href="#all" fill="#301725" stroke="#301725" stroke-width="1.4"/>
+              <use href="#letters" y=".8" fill="#ca876b"/><use href="#letters" fill="#fff4d9"/>
+              <use href="#html" y=".8" fill="#b44336"/><use href="#html" fill="#ffbb54"/>
+              <path fill="#fff5cd" d="M42 11h1v2h1v1h2v1h-2v1h-1v2h-1v-2h-1v-1h-2v-1h2v-1h1z"/>
+              <path fill="#ffa84f" d="M48 17h1v1h1v1h-1v1h-1v-1h-1v-1h1z"/>
+            </svg>
+          </h1>
+          <p>Pasá de una descripción a una escena que podés editar píxel por píxel.</p>
+          <div class="play">
+            <button id="deliver" class="key">
+              <svg aria-hidden="true" viewBox="0 0 18 14"><path fill="currentColor" fill-rule="evenodd" d="M0 1h18v13H0zM2 5v7h14V5h-2v2h-2v2H6V7H4V5zm2-2v2h2v2h6V5h2V3z"/></svg>
+              <span>Mandá una carta</span>
+            </button>
+            <button id="time" class="key dark">
+              <svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M6 1h4v2H8v6h2v2h4V9h1v3h-2v2h-2v1H5v-1H3v-2H1V5h2V3h3zM12 2h1v2h2v1h-2v2h-1V5h-2V4h2z"/></svg>
+              <span>Noche</span>
+            </button>
+          </div>
+          <div id="receipt" class="receipt" role="status"></div>
+        </div>
+      </div>
+      <button class="motion" aria-label="Pausar animación" title="Pausar animación">
+        <svg viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M2 1h4v12H2zm7 0h4v12H9z"/></svg>
+      </button>
+    </section>
+    <section class="bench" aria-label="Herramientas para revisar la escena">
+      <div class="wrap bar">
+        <div class="caption"><strong>Correo del hongo</strong><span>384 × 184 px</span></div>
+        <div class="swatches" aria-hidden="true"></div>
+        <div class="views" role="group" aria-label="Vista de prueba">
+          <button data-view="color" aria-pressed="true">Color</button>
+          <button data-view="values" aria-pressed="false">Valores</button>
+          <button data-view="ink" aria-pressed="false">Silueta</button>
+        </div>
+        <button class="save" id="png">Guardar PNG <span aria-hidden="true">↓</span></button>
+      </div>
+    </section>
+    <section id="brief" class="wrap brief">
+      <div>
+        <h2>Describí la escena.</h2>
+        <p>Decile a tu agente qué dibujar, desde qué ángulo y con cuántos colores. Contale qué se tiene que distinguir incluso al alejar la vista.</p>
+        <div class="paper">
+          <img src="/pixel-art-html-skill/skill/post.svg" alt="" width="48" height="40">
+          <div class="label">Para / pixel-art-html</div>
+          <p id="prompt">Draw a 384 × 184 side view of a mushroom post office at sunset. Keep the rabbit’s ears clear of the mailbox. Use at most 24 colors. Deliver the editable JSON, a native PNG and a standalone HTML proof.</p>
+          <button id="copy">Copiar pedido</button>
+        </div>
+      </div>
+      <div class="output">
+        <h2>Revisá la grilla.</h2>
+        <p>Cambiá a <a href="#scene" data-jump="ink">Silueta</a> para revisar las orejas. Probá <a href="#scene" data-jump="values">Valores</a> para ver cómo se destacan las ventanas iluminadas sin color.</p>
+        <div class="specimen">
+          <canvas id="crop" width="32" height="32" role="img" aria-label="Detalle ampliado del conejo cartero en la grilla de píxeles."></canvas>
+          <div><strong>El cartero</strong><small>Detalle de 32 × 32</small></div>
+        </div>
+        <p>Llevate la escena completa. El JSON guarda el cuadro actual y la paleta en el formato editable de la skill.</p>
+        <button id="json" class="save">Guardar escena en JSON <span aria-hidden="true">↓</span></button>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Estudio interactivo original</span>
+    <a href="https://github.com/gvastethecreator/pixel-art-html-skill#install">Instalá Pixel Art HTML ↗</a>
+  </footer>
+<script src="/pixel-art-html-skill/switch-language.js"></script>
+</body>
+</html>
